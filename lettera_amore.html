@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Per Te ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* Schermata iniziale */
+        .initial-screen {
+            text-align: center;
+            z-index: 100;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .envelope {
+            width: 200px;
+            height: 140px;
+            position: relative;
+            margin: 0 auto 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-body {
+            width: 200px;
+            height: 120px;
+            background: #f9f9f9;
+            position: absolute;
+            bottom: 0;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .envelope-top {
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 80px solid #e74c3c;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 3;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            animation: flapWave 2s ease-in-out infinite;
+        }
+
+        @keyframes flapWave {
+            0%, 100% {
+                transform: rotateX(0deg);
+            }
+            50% {
+                transform: rotateX(-10deg);
+            }
+        }
+
+        .letter-peek {
+            width: 160px;
+            height: 100px;
+            background: white;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 2;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .letter-peek::before {
+            content: '❤️';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .tap-message {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .tap-indicator {
+            font-size: 40px;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .initial-screen.opening {
+            animation: fadeOut 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.2);
+            }
+        }
+
+        .container.revealed {
+            animation: revealLetter 1s ease-out forwards;
+        }
+
+        @keyframes revealLetter {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Cuori che cadono */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 182, 193, 0.8);
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 1;
+            }
+            100% {
+                top: 110%;
+                opacity: 0.3;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+            animation: fadeInScale 1s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .big-heart {
+            font-size: 60px;
+            animation: pulse 2s ease-in-out infinite;
+            display: inline-block;
+            color: #e74c3c;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        h1 {
+            color: #c0392b;
+            font-size: 36px;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .message {
+            color: #2c3e50;
+            font-size: 18px;
+            line-height: 1.8;
+            margin: 25px 0;
+            text-align: justify;
+            animation: fadeIn 2s ease-in;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .dedication {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            font-style: italic;
+            font-size: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: slideIn 1.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .reasons {
+            margin: 30px 0;
+        }
+
+        .reason-item {
+            background: #ffe4e9;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #e74c3c;
+            opacity: 0;
+            animation: popIn 0.6s ease-out forwards;
+        }
+
+        .reason-item:nth-child(1) { animation-delay: 0.5s; }
+        .reason-item:nth-child(2) { animation-delay: 1s; }
+        .reason-item:nth-child(3) { animation-delay: 1.5s; }
+        .reason-item:nth-child(4) { animation-delay: 2s; }
+        .reason-item:nth-child(5) { animation-delay: 2.5s; }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .reason-item strong {
+            color: #c0392b;
+            font-size: 20px;
+        }
+
+        .reveal-button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .reveal-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            animation: pulse 2s ease-in-out infinite;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .reveal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.6);
+        }
+
+        .reveal-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 16px;
+            color: #7f8c8d;
+        }
+
+        .signature {
+            font-size: 24px;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-top: 15px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        /* Stelle scintillanti */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        .emoji-rain {
+            position: absolute;
+            font-size: 20px;
+            animation: emojiFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes emojiFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Schermata iniziale -->
+    <div class="initial-screen" id="initialScreen">
+        <div class="envelope">
+            <div class="envelope-top"></div>
+            <div class="envelope-body"></div>
+            <div class="letter-peek"></div>
+        </div>
+        <h2 class="tap-message">Tocca per aprire la lettera ❤️</h2>
+        <div class="tap-indicator">👆</div>
+    </div>
+
+    <div class="container" id="letterContainer" style="display: none;">
+        <div class="header">
+            <div class="big-heart">❤️</div>
+            <h1>Alla Mia Meravigliosa Ragazza</h1>
+        </div>
+
+        <div class="message">
+            Ciao amore mio! Volevo dirti quanto sei importante per me e quanto tutto 
+            quello che fai rende speciale ogni mio giorno. Sei la persona che mi fa 
+            sorridere anche nei momenti difficili, quella che rende ogni istante 
+            insieme un ricordo prezioso.
+        </div>
+
+        <div class="dedication">
+            "Grazie per essere esattamente come sei, per tutto ciò che fai per me"
+        </div>
+
+        <div class="message">
+            Ogni giorno scopro qualcosa di nuovo in te che mi fa innamorare ancora di più. 
+            La tua presenza nella mia vita è il regalo più grande che potessi ricevere. 
+            Con te accanto, tutto ha più senso, tutto è più bello.
+        </div>
+
+        <div class="reasons" id="reasonsSection" style="display: none;">
+            <h2 style="color: #c0392b; text-align: center; margin-bottom: 20px;">
+                5 Cose che Amo di Te:
+            </h2>
+            <div class="reason-item">
+                <strong>💖 Il tuo sorriso</strong> - Illumina le mie giornate e mi fa dimenticare 
+                ogni preoccupazione
+            </div>
+            <div class="reason-item">
+                <strong>🌟 Come ti prendi cura di me</strong> - Ogni tuo gesto mi fa sentire 
+                speciale e amato
+            </div>
+            <div class="reason-item">
+                <strong>💝 La tua dolcezza</strong> - Mi fai sentire al sicuro, capito, 
+                e sempre supportato
+            </div>
+            <div class="reason-item">
+                <strong>✨ La tua forza</strong> - Mi ispiri ogni giorno a essere una persona 
+                migliore
+            </div>
+            <div class="reason-item">
+                <strong>❤️ Come mi ami</strong> - Mi fai sentire la persona più fortunata 
+                del mondo
+            </div>
+        </div>
+
+        <div class="reveal-button-container" id="revealButton">
+            <button class="reveal-btn">
+                Scopri cosa amo di te 💕
+            </button>
+        </div>
+
+        <div class="message">
+            San Valentino è solo un giorno, ma il mio amore per te è qualcosa che vive 
+            in ogni momento che passiamo insieme. Tu sei la mia casa, il mio porto sicuro, 
+            il mio tutto. Grazie per esistere e per essere al mio fianco.
+        </div>
+
+        <div class="dedication">
+            "Quando sono con te, sono dove voglio essere"
+        </div>
+
+        <div class="footer">
+            Ti amo più di quanto le parole possano esprimere 💕
+            <div class="signature">Il Tuo Ragazzo Innamorato</div>
+        </div>
+    </div>
+
+    <script>
+        // Apertura busta iniziale
+        const initialScreen = document.getElementById('initialScreen');
+        const letterContainer = document.getElementById('letterContainer');
+        const envelope = document.querySelector('.envelope');
+
+        function openEnvelope() {
+            initialScreen.classList.add('opening');
+            
+            setTimeout(() => {
+                initialScreen.style.display = 'none';
+                letterContainer.style.display = 'block';
+                letterContainer.classList.add('revealed');
+            }, 800);
+        }
+
+        // Eventi per desktop e mobile
+        envelope.addEventListener('click', openEnvelope);
+        envelope.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            openEnvelope();
+        });
+
+        initialScreen.addEventListener('click', function(e) {
+            if (e.target !== envelope && !envelope.contains(e.target)) {
+                openEnvelope();
+            }
+        });
+
+        initialScreen.addEventListener('touchstart', function(e) {
+            if (e.target !== envelope && !envelope.contains(e.target)) {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+
+        // Reveal delle 5 cose
+        const revealButton = document.getElementById('revealButton');
+        const reasonsSection = document.getElementById('reasonsSection');
+        const revealBtn = document.querySelector('.reveal-btn');
+
+        function revealReasons() {
+            reasonsSection.style.display = 'block';
+            revealButton.style.display = 'none';
+            
+            // Trigger animazioni
+            const reasonItems = document.querySelectorAll('.reason-item');
+            reasonItems.forEach(item => {
+                item.style.animation = 'none';
+                setTimeout(() => {
+                    item.style.animation = '';
+                }, 10);
+            });
+        }
+
+        // Eventi click e touch per il pulsante
+        revealBtn.addEventListener('click', revealReasons);
+        revealBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            revealReasons();
+        });
+
+        // Feedback visivo al touch
+        revealBtn.addEventListener('touchstart', function() {
+            this.style.transform = 'scale(0.95)';
+        });
+
+        revealBtn.addEventListener('touchend', function() {
+            this.style.transform = 'scale(1)';
+        });
+
+        envelope.addEventListener('touchstart', function() {
+            this.style.transform = 'scale(1.1)';
+        });
+
+        envelope.addEventListener('touchend', function() {
+            this.style.transform = 'scale(1.05)';
+        });
+
+        // Crea cuori che cadono
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Genera cuori ogni 500ms
+        setInterval(createFallingHeart, 500);
+
+        // Crea stelle scintillanti
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 2000);
+        }
+
+        // Genera stelle ogni 300ms
+        setInterval(createSparkle, 300);
+
+        // Aggiungi emoji fluttuanti
+        function createFloatingEmoji() {
+            const emojis = ['💕', '💖', '💗', '💓', '💝', '🌹', '✨', '💫', '⭐'];
+            const emoji = document.createElement('div');
+            emoji.classList.add('emoji-rain');
+            emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.top = Math.random() * 100 + 'vh';
+            emoji.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(emoji);
+
+            setTimeout(() => {
+                emoji.remove();
+            }, 5000);
+        }
+
+        // Genera emoji ogni 800ms
+        setInterval(createFloatingEmoji, 800);
+
+        // Effetto click su cuori
+        document.addEventListener('click', (e) => {
+            for (let i = 0; i < 5; i++) {
+                const miniHeart = document.createElement('div');
+                miniHeart.innerHTML = '💖';
+                miniHeart.style.position = 'absolute';
+                miniHeart.style.left = e.pageX + 'px';
+                miniHeart.style.top = e.pageY + 'px';
+                miniHeart.style.fontSize = '20px';
+                miniHeart.style.pointerEvents = 'none';
+                miniHeart.style.animation = 'burstUp 1s ease-out';
+                miniHeart.style.transform = `translate(${(Math.random() - 0.5) * 100}px, ${(Math.random() - 0.5) * 100}px)`;
+                document.body.appendChild(miniHeart);
+
+                setTimeout(() => miniHeart.remove(), 1000);
+            }
+        });
+
+        // Aggiungi animazione burst
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes burstUp {
+                0% {
+                    opacity: 1;
+                    transform: scale(1) translateY(0);
+                }
+                100% {
+                    opacity: 0;
+                    transform: scale(0.5) translateY(-100px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
